@@ -133,6 +133,9 @@ router.post(
       }
       const org = await Organization.findById(req.orgAuth.id);
       if (!org) return res.status(404).json({ message: "Organization not found" });
+      if (org.verification_status !== "approved") {
+        return res.status(403).json({ message: "Your organization is not approved to issue certificates." });
+      }
 
       const orgKeys = await OrgKey.findOne({ orgId: org._id });
       if (!orgKeys)
